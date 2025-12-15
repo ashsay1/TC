@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { Box3, MarkupPick, TextMarkup, Vector3, WorkspaceAPI } from "trimble-connect-workspace-api";
+import type { Box3, MarkupPick, TextMarkup, Vector3, WorkspaceAPI, PropertySet, Property } from "trimble-connect-workspace-api";
 
 export default function MarkupAnnotations({api}: {api: WorkspaceAPI}) {
     const previousIds = useRef<number[]>([])
@@ -25,11 +25,11 @@ export default function MarkupAnnotations({api}: {api: WorkspaceAPI}) {
             const prop = properties[0].properties;
             if (prop === undefined) return "";
 
-            const propertySet = prop.find(p => (p as any).name === set);
+            const propertySet = prop.find((p: PropertySet) => (p as any).name === set);
             if (propertySet ===  undefined || propertySet.properties === undefined) return "";
 
 
-            const property = propertySet.properties.find(p => p.name === propertyType);
+            const property = propertySet.properties.find((p: Property) => p.name === propertyType);
             if (property === undefined ) return "";
 
             console.log(propertySet);
@@ -46,7 +46,7 @@ export default function MarkupAnnotations({api}: {api: WorkspaceAPI}) {
         if(selection.length == 0) return;
         
         var firstSelection = selection[0];
-        if (firstSelection.objectRuntimeIds === undefined) return;
+        if ((firstSelection as any).objectRuntimeIds === undefined) return;
 
 
         const markups: TextMarkup[] = [];

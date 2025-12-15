@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { WorkspaceAPI, ObjectSelector, ObjectProperties } from "trimble-connect-workspace-api";
+import type { WorkspaceAPI, ObjectSelector, ObjectProperties, PropertySet, Property } from "trimble-connect-workspace-api";
 
 export default function ElementSearch({api}: {api: WorkspaceAPI}) {
     const [searchValue, setSearchValue] =  useState<string>('');
@@ -35,11 +35,11 @@ export default function ElementSearch({api}: {api: WorkspaceAPI}) {
         for (const modelObject of modelObjects.current) {
             if(modelObject.properties === undefined) continue;
 
-            const anyMeets = modelObject.properties.some(pSet => {
+            const anyMeets = modelObject.properties.some((pSet: PropertySet) => {
                 if (pSet.properties === undefined) {
                     
                 }else {
-                    return pSet.properties.some(p=>
+                    return pSet.properties.some((p: Property) =>
                         p.value.toLocaleString().toLowerCase().includes(lowerSearch))
                 }
             }

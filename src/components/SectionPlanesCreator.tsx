@@ -53,7 +53,7 @@ export default function SectionPlanesCreator({api}: {api: WorkspaceAPI}) {
         if (firstModelObjects === undefined || !firstModelObjects.objectRuntimeIds) return;
 
           const bBoxes = await api.viewer.getObjectBoundingBoxes(firstModelObjects.modelId, firstModelObjects.objectRuntimeIds);
-        const firstBBox = bBoxes.map(b=>b.boundingBox).reduce((a,b)=>addBBoxes(a,b));
+        const firstBBox = bBoxes.map((b: any)=>b.boundingBox).reduce((a: Box3,b: Box3)=>addBBoxes(a,b));
 
         const secPlane: SectionPlane [] = [
         createSectionPlane(firstBBox.min, { x: 0, y: 0, z: -1 }), // down
