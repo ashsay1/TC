@@ -48,10 +48,11 @@ export default function MarkupAnnotations({api}: {api: WorkspaceAPI}) {
         var firstSelection = selection[0];
         if ((firstSelection as any).objectRuntimeIds === undefined) return;
 
+        const objectRuntimeIds = (firstSelection as any).objectRuntimeIds as number[];
 
         const markups: TextMarkup[] = [];
 
-        const bBoxes = await api.viewer.getObjectBoundingBoxes(firstSelection.modelId, firstSelection.objectRuntimeIds);
+        const bBoxes = await api.viewer.getObjectBoundingBoxes(firstSelection.modelId, objectRuntimeIds);
         for (let i = 0; i < bBoxes.length; i++) {
             const bBox = bBoxes[i];
             const midPoint = getMidPoint(bBox.boundingBox);
